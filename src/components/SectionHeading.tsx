@@ -3,49 +3,30 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 interface SectionHeadingProps {
-  index: string;
-  title: string;
+  /** Lowercase label, e.g. "stuff i made". A trailing comma is added. */
+  label: string;
 }
 
-/**
- * Section label: gradient index numeral + ruled title. The numeral pops in
- * with a spring and the title rises out of a mask as the section scrolls
- * into view. Static when the user prefers reduced motion.
- */
-export default function SectionHeading({ index, title }: SectionHeadingProps) {
+export default function SectionHeading({ label }: SectionHeadingProps) {
   const reduce = useReducedMotion();
 
-  if (reduce) {
-    return (
-      <div className="section-heading">
-        <span className="section-index">{index}</span>
-        <h2 className="section-title">{title}</h2>
-      </div>
-    );
-  }
+  const content = (
+    <p className="section-label">
+      {label}
+      <span className="label-dot">,</span>
+    </p>
+  );
+
+  if (reduce) return content;
 
   return (
-    <div className="section-heading">
-      <motion.span
-        className="section-index"
-        initial={{ opacity: 0, scale: 0.6, rotate: -6 }}
-        whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ type: "spring", stiffness: 260, damping: 20 }}
-      >
-        {index}
-      </motion.span>
-      <span className="hero-line">
-        <motion.h2
-          className="section-title"
-          initial={{ y: "112%" }}
-          whileInView={{ y: "0%" }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
-        >
-          {title}
-        </motion.h2>
-      </span>
-    </div>
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {content}
+    </motion.div>
   );
 }

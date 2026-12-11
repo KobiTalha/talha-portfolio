@@ -8,6 +8,8 @@ export const projects: Project[] = [
       "Full e-learning platform built with a four-person team for Advanced Web Technology (CSC4161): 65 REST endpoints across 16 modules, JWT authentication with role-based access for Admin, Instructor, Student and Teaching Assistant, enrolment guarded by database transactions, and ten bonus features including audit logging, Swagger UI and a mailer. I owned the admin module and the shared infrastructure — middleware, guards, interceptors and audit logging.",
     featured: true,
     year: "2026",
+    status: "shipped",
+    links: { github: "https://github.com/KobiTalha/advanced-webtech-project" },
   },
   {
     title: "Car Management System",
@@ -16,6 +18,30 @@ export const projects: Project[] = [
       "Production-level car inventory platform taken all the way: JWT authentication with role-based access, 15-minute access tokens with rotating refresh tokens, Joi config validation, Helmet, rate limiting, migrations-only schema, photo uploads, a live browser dashboard, Docker + nginx deployment and CI — 15 unit and 21 end-to-end tests passing.",
     featured: true,
     year: "2026",
+    status: "live",
+    links: {
+      live: "https://car-management-system-talha-chowdhurys-projects.vercel.app/",
+    },
+  },
+  {
+    title: "Study Buddy",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Gemini API"],
+    description:
+      "Study companion that turns lecture slides into handwritten-style notes, step-by-step maths practice and interactive MCQ quizzes. Upload a PDF, PPTX or image and get ruled-paper notes you can export as PNG, plus board-style theory questions. Installable as a PWA on Android.",
+    featured: true,
+    year: "2026",
+    status: "live",
+    links: { live: "https://study-buddy-nu-blush.vercel.app" },
+  },
+  {
+    title: "ThunderWhatsApp",
+    stack: ["Rust", "egui", "whatsapp-rust", "SQLite"],
+    description:
+      "Native WhatsApp desktop client in Rust, in the spirit of ZapFast: QR pairing, a persistent SQLite session, live messages grouped by chat, and sending by number with country code. First release out; pair-code login, history sync and media support on the roadmap.",
+    featured: true,
+    year: "2026",
+    status: "in progress",
+    links: { github: "https://github.com/KobiTalha/thunder-whatsapp-client" },
   },
   {
     title: "AI Resume Builder SaaS",

@@ -34,11 +34,11 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section contact wrap">
-      <SectionHeading index="06" title="Contact" />
+      <SectionHeading label="contact" />
       <h2 className="contact-big">
         Let&rsquo;s build something
         <br />
-        <span className="grad-text">worth shipping.</span>
+        <span className="accent">worth shipping.</span>
       </h2>
       <p className="body-text contact-lede">
         Open to internships, collaborations and interesting projects. The fastest way to

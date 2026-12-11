@@ -1,37 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Caveat, Fraunces, Space_Grotesk, Space_Mono } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import ScrollProgress from "@/components/ScrollProgress";
 import SmoothScroll from "@/components/SmoothScroll";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
-const display = Space_Grotesk({
+const display = Fraunces({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-fraunces",
   display: "swap",
   preload: true,
 });
 
-const poster = Anton({
+const body = Space_Grotesk({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-poster",
+  variable: "--font-grotesk",
   display: "swap",
   preload: true,
 });
 
-const body = Inter({
+const mono = Space_Mono({
   subsets: ["latin"],
-  variable: "--font-body",
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
   display: "swap",
-  preload: true,
+  preload: false,
 });
 
-const mono = JetBrains_Mono({
+const hand = Caveat({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: ["500", "600", "700"],
+  variable: "--font-caveat",
   display: "swap",
   preload: false,
 });
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0614",
+  themeColor: "#f7f2e7",
 };
 
 const personJsonLd = {
@@ -89,11 +89,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${poster.variable} ${body.variable} ${mono.variable}`}
+      className={`${display.variable} ${body.variable} ${mono.variable} ${hand.variable}`}
     >
       <body id="top">
         <SmoothScroll />
-        <ScrollProgress />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

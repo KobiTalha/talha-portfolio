@@ -11,12 +11,16 @@ export interface Profile {
   focus: string[];
 }
 
+export type ProjectStatus = "live" | "in progress" | "shipped";
+
 export interface Project {
   title: string;
   stack: string[];
   description: string;
   featured?: boolean;
   year: string;
+  status?: ProjectStatus;
+  links?: { live?: string; github?: string };
 }
 
 export interface SkillGroup {

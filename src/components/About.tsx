@@ -6,10 +6,12 @@ import WordReveal from "./WordReveal";
 export default function About() {
   return (
     <section id="about" className="section wrap">
-      <SectionHeading index="01" title="About" />
+      <SectionHeading label="about" />
       <WordReveal text={aboutParagraphs[0]} className="lead" />
       <Reveal>
-        <p className="body-text">{aboutParagraphs[1]}</p>
+        <p className="body-text" style={{ marginTop: "1.5rem" }}>
+          {aboutParagraphs[1]}
+        </p>
         <div className="facts">
           {facts.map((fact) => (
             <div key={fact.label} className="fact">

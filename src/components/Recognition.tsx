@@ -5,7 +5,7 @@ import SectionHeading from "./SectionHeading";
 export default function Recognition() {
   return (
     <section id="recognition" className="section wrap">
-      <SectionHeading index="04" title="Recognition" />
+      <SectionHeading label="recognition" />
       <Reveal>
         <div>
           {recognition.map((item) => (
